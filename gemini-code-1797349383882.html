@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Your Name] — Operations & Administrative Virtual Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ebe7de;
+      --bg-card: #f7f5f0;
+      --bg-card-tint: #e2e2d8;
+      --bg-dark: #1c1b18;
+      --accent-rust: #c85228;
+      --accent-rust-soft: #f2dfd7;
+      --accent-green: #3c8c4a;
+      --text-main: #1f1e1b;
+      --text-muted: #65625a;
+      --border-card: #dcd7cc;
+      --radius-lg: 24px;
+      --radius-md: 14px;
+      --gap: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 20px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 6px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-rust);
+      color: #fff;
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .nav-pills a:hover {
+      background: rgba(31, 30, 27, 0.06);
+      color: var(--text-main);
+    }
+
+    .nav-pills a.active {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+
+    /* Bento Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .card-tint {
+      background: var(--bg-card-tint);
+      border: 1px solid #d1d1c5;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .card-dark {
+      background: var(--bg-dark);
+      color: #f7f5f0;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mono-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    /* Grid System */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gap);
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    /* Hero Tile */
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-rust);
+      color: #fff;
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .loc-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: #efeae0;
+      border: 1px solid var(--border-card);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin: 8px 0 16px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em, h2 em {
+      font-style: italic;
+      color: var(--accent-rust);
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Right Hero Sub-grid */
+    .right-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+    }
+
+    .clock-time {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 12px 0 4px;
+    }
+
+    .clock-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    .stats-card {
+      grid-column: span 2;
+    }
+
+    .stats-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .stat-big {
+      font-family: 'Fraunces', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .stat-small {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Toolkit & Now */
+    .tool-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-card);
+      font-size: 0.88rem;
+    }
+
+    .tool-row:last-child { border-bottom: none; }
+    .tool-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .now-item {
+      margin-bottom: 14px;
+    }
+    .now-item:last-child { margin-bottom: 0; }
+    .now-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent-rust);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .now-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Work / Samples */
+    .work-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .work-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .work-item {
+      background: #efeae0;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+
+    .work-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .work-pill {
+      display: inline-block;
+      background: var(--accent-rust-soft);
+      color: var(--accent-rust);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .work-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .work-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Dark CTA Tile */
+    .cta-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      margin: 12px 0 18px;
+    }
+
+    .btn-rust {
+      background: var(--accent-rust);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    /* Experience Timeline */
+    .exp-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 8px;
+    }
+
+    .exp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-card);
+      margin-bottom: 12px;
+    }
+
+    .exp-dot.now { background: var(--accent-rust); }
+
+    .exp-date {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .exp-role {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .exp-org {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .col-7, .col-6, .col-5, .col-4, .col-8 { grid-column: span 12; }
+      .right-stack, .work-3, .exp-3 { grid-template-columns: 1fr; }
+      .stats-card { grid-column: span 1; }
+      .stats-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TOP NAV -->
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="monogram">YN</span>
+        <span>[Your Name]</span>
+      </a>
+      <nav class="nav-pills">
+        <a href="#home" class="active">Home</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#tools">Toolkit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- BENTO GRID -->
+    <main id="home" class="bento-grid">
+
+      <!-- HERO LEFT TILE -->
+      <section class="card col-7">
+        <div class="hero-top">
+          <div class="hero-badge">YN</div>
+          <span class="loc-pill">📍 Cavite, Philippines (Remote)</span>
+        </div>
+        <div class="mono-label">[YOUR NAME] — OPERATIONS &amp; ADMIN VIRTUAL ASSISTANT</div>
+        <h1>Calm systems for <em>busy</em> founders.</h1>
+        <p class="hero-desc">
+          Operations-minded Virtual Assistant with hands-on experience running two small businesses, managing spreadsheets and orders, and teaching international ESL students. I turn messy daily tasks into organized workflows.
+        </p>
+        <div class="btn-group">
+          <a href="#work" class="btn-dark">See sample work &rarr;</a>
+          <a href="#experience" class="btn-outline">View background</a>
+        </div>
+      </section>
+
+      <!-- HERO RIGHT STACK -->
+      <div class="col-5 right-stack">
+        <!-- LOCAL TIME TILE -->
+        <div class="card">
+          <div class="mono-label">🕒 Local Time</div>
+          <div class="clock-time" id="ph-clock">--:--</div>
+          <div class="clock-sub" id="ph-date">Manila (GMT+8)</div>
+        </div>
+
+        <!-- STATUS TILE -->
+        <div class="card-tint">
+          <div class="mono-label">📡 Status</div>
+          <div class="status-dot"><span class="dot"></span> Available</div>
+          <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 4px;">Open for VA roles</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">20–30 hrs/wk · US / UK / AU overlap</div>
+        </div>
+
+        <!-- AT A GLANCE STATS TILE -->
+        <div class="card stats-card">
+          <div class="mono-label">📈 At a Glance</div>
+          <div class="stats-4">
+            <div>
+              <div class="stat-big">2023</div>
+              <div class="stat-small">BSED Graduate</div>
+            </div>
+            <div>
+              <div class="stat-big">2</div>
+              <div class="stat-small">Businesses run</div>
+            </div>
+            <div>
+              <div class="stat-big">4 mos</div>
+              <div class="stat-small">ESL tutoring</div>
+            </div>
+            <div>
+              <div class="stat-big">3</div>
+              <div class="stat-small">Ready SOPs &amp; sheets</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLKIT TILE -->
+      <section id="tools" class="card col-6">
+        <div class="mono-label">🧰 Toolkit</div>
+        <div class="tool-row"><strong>Google Sheets &amp; Excel</strong><span class="tool-tag">pricing &amp; logs</span></div>
+        <div class="tool-row"><strong>Google Workspace</strong><span class="tool-tag">docs · drive · cal</span></div>
+        <div class="tool-row"><strong>Notion</strong><span class="tool-tag">SOPs &amp; wikis</span></div>
+        <div class="tool-row"><strong>Canva</strong><span class="tool-tag">visuals &amp; decks</span></div>
+        <div class="tool-row"><strong>Zoom · Meet · Slack</strong><span class="tool-tag">client comms</span></div>
+      </section>
+
+      <!-- RIGHT NOW / FOCUS TILE -->
+      <section class="card col-6">
+        <div class="mono-label">✨ Focus Areas</div>
+        <div class="now-item">
+          <div class="now-kicker">Admin &amp; Operations</div>
+          <div class="now-text">Inbox triage, calendar scheduling &amp; SOP documentation</div>
+        </div>
+        <div class="now-item">
+          <div class="now-kicker">Data &amp; Spreadsheets</div>
+          <div class="now-text">Inventory tracking, unit pricing &amp; daily sales/expense logs</div>
+        </div>
+        <div class="now-item">
+          <div class="now-kicker">Customer Support</div>
+          <div class="now-text">Order confirmations, inquiry replies &amp; client follow-ups</div>
+        </div>
+      </section>
+
+      <!-- SAMPLES / WORK TILE (8 COLS) -->
+      <section id="work" class="card col-8">
+        <div class="work-header">
+          <div class="mono-label" style="margin-bottom: 0;">💼 Sample Work</div>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Anonymized systems</span>
+        </div>
+
+        <div class="work-3">
+          <a href="[Link to Sheet 1]" target="_blank" class="work-item">
+            <div>
+              <span class="work-pill">Spreadsheets</span>
+              <div class="work-title">Pricing &amp; Inventory Tracker</div>
+              <p class="work-desc">Automated unit cost, profit margin %, and low-stock alerts in Google Sheets.</p>
+            </div>
+            <div class="work-meta"><span>Google Sheets</span><span>View &rarr;</span></div>
+          </a>
+
+          <a href="[Link to Sheet 2]" target="_blank" class="work-item">
+            <div>
+              <span class="work-pill">Operations Log</span>
+              <div class="work-title">Daily Sales &amp; Order Log</div>
+              <p class="work-desc">Tracks wholesale/retail orders, payment status, and weekly revenue summaries.</p>
+            </div>
+            <div class="work-meta"><span>Data &amp; Ops</span><span>View &rarr;</span></div>
+          </a>
+
+          <a href="[Link to SOP]" target="_blank" class="work-item">
+            <div>
+              <span class="work-pill">SOP &amp; Comms</span>
+              <div class="work-title">Order Onboarding SOP</div>
+              <p class="work-desc">End-to-end inquiry checklist with 4 ready-to-send customer email templates.</p>
+            </div>
+            <div class="work-meta"><span>Notion / Docs</span><span>View &rarr;</span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- DARK CTA TILE (4 COLS) -->
+      <section id="contact" class="card-dark col-4">
+        <div>
+          <div class="mono-label" style="color: #a8a49c;">Say Hello</div>
+          <div class="cta-title">Need a reliable right hand for your daily ops?</div>
+        </div>
+        <div>
+          <a href="mailto:yourname@email.com" class="btn-rust">Start a conversation &#8599;</a>
+          <div style="font-size: 0.76rem; color: #a8a49c; margin-top: 12px;">Usually replies within a few hours</div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE TIMELINE TILE (8 COLS) -->
+      <section id="experience" class="card col-8">
+        <div class="mono-label">🗂️ Experience &amp; Education</div>
+        <div class="exp-3">
+          <div>
+            <div class="exp-dot now"></div>
+            <div class="exp-date">2023 – NOW</div>
+            <div class="exp-role">Founder &amp; Ops Manager</div>
+            <div class="exp-org">Flower Bouquet Business</div>
+          </div>
+          <div>
+            <div class="exp-dot now"></div>
+            <div class="exp-date">2023 – NOW</div>
+            <div class="exp-role">Operations &amp; Admin</div>
+            <div class="exp-org">Family Quail Egg Business</div>
+          </div>
+          <div>
+            <div class="exp-dot"></div>
+            <div class="exp-date">4 MOS · BSED '23</div>
+            <div class="exp-role">Online ESL Tutor</div>
+            <div class="exp-org">1-on-1 International Instruction</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ELSEWHERE / LINKS TILE (4 COLS) -->
+      <section class="card col-4">
+        <div class="mono-label">🔗 Elsewhere</div>
+        <div class="tool-row"><strong>Email</strong><a href="mailto:yourname@email.com" class="tool-tag">yourname@email.com</a></div>
+        <div class="tool-row"><strong>LinkedIn</strong><a href="[LinkedIn URL]" target="_blank" class="tool-tag">/in/yourname</a></div>
+        <div class="tool-row"><strong>OnlineJobs.ph</strong><a href="[OLJ URL]" target="_blank" class="tool-tag">Profile &#8599;</a></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-GB', {
+        timeZone: 'Asia/Manila',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      const dateStr = now.toLocaleDateString('en-US', {
+        timeZone: 'Asia/Manila',
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short'
+      });
+      document.getElementById('ph-clock').textContent = timeStr;
+      document.getElementById('ph-date').textContent = `${dateStr} · Manila (GMT+8)`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
